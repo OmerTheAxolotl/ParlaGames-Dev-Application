@@ -1,0 +1,244 @@
+# Whether to let bStats collect data anonymously or not
+bstats: true
+
+# Whether to check for updates or not
+check-for-updates: false
+
+# Whether to log money changes of players or not
+log-transactions: true
+
+# After this amount of millisecond(s), the order will be expired
+expires-after: 2419200000
+
+# This will be put at the beginning of the sort type that is being selected
+sort-prefix: "<aqua>"
+
+# Maximum amount of items to collect, this shouldn't be confused with max-collect-per-minute
+max-collect: 100000
+
+# The maximum amount of items a player can collect every minute
+max-collect-per-minute: 100000
+
+# Similarity check configuration
+similarity-check:
+  - minecraft:enchantments
+  - minecraft:bundle_contents
+  - minecraft:container
+  - minecraft:fireworks
+  - minecraft:instrument
+  - minecraft:potion_contents
+  - minecraft:stored_enchantments
+  - minecraft:max_stack_size
+  - minecraft:custom_model_data
+  - minecraft:ominous_bottle_amplifier
+  - minecraft:damage
+  - minecraft:custom_name
+  - minecraft:item_model
+  - minecraft:damage_type
+  - minecraft:consumable
+
+messages:
+  create-order-success: "<gray>ההזמנה שלך נוצרה בהצלחה"
+  invalid-input: "<red>מספר או פורמט לא חוקיים"
+  delivery: "<gray>הרווחת <green>$<money><gray> על ידי סיפוק הזמנה"
+  receive-delivery: "<aqua><deliverer> <gray>מסר לך <aqua><amount> <item>"
+  not-enough-money: "<red>אין לך מספיק כסף."
+  deliver-self: "<red>אינך יכול לספק את ההזמנה שלך בעצמך."
+  exceeded-max-collect: "<red>אתה אוסף יותר מדי פריטים"
+  collecting-too-fast: "<red>אתה אוסף את הפריטים מהר מדי.. חכה רגע"
+
+sounds:
+  next-page:
+    sound: minecraft:ui.button.click
+    volume: 1.0
+    pitch: 1.0
+  previous-page:
+    sound: minecraft:ui.button.click
+    volume: 1.0
+    pitch: 1.0
+  refresh:
+    sound: minecraft:ui.button.click
+    volume: 1.0
+    pitch: 1.0
+  sort:
+    sound: minecraft:ui.button.click
+    volume: 1.0
+    pitch: 1.0
+  new-order:
+    sound: minecraft:entity.villager.work_cartographer
+    volume: 1.0
+    pitch: 1.0
+  deliver:
+    sound: minecraft:entity.player.levelup
+    volume: 1.0
+    pitch: 2.0
+
+sort-types:
+  most-money-per-item: "הכי הרבה כסף לכל פריט"
+  recently-listed: "נוספו לאחרונה"
+  most-delivered: "הכי הרבה שסופקו"
+  most-paid: "הכי יקר"
+  a-z: "A - Z"
+  z-a: "Z - A"
+
+order-status:
+  available: "<gray>תפוג בעוד <day> ימים <hour> שעות <minute> דקות <second> שניות"
+  expired: "<red>הזמנה פגת תוקף"
+  completed: "<green>הזמנה הושלמה!"
+
+gui:
+  main:
+    title: "הזמנות"
+    order-lore:
+      - ""
+      - "<#786500>$<paid><gray>/<#017800>$<total> <gray>תשלום"
+      - "<#786500><delivered><gray>/<#017800><amount> <gray>כמות פריטים"
+      - "<green>$<money-per> <white>each"
+      - ""
+      - "<white>לחץ בכדי לספק הזמנה של <aqua><player>"
+    sorts-order:
+      - "most-money-per-item"
+      - "recently-listed"
+      - "most-delivered"
+      - "most-paid"
+    buttons:
+      refresh:
+        slot: 4
+        lore:
+          - "<white>לחץ בכדי לרענן את העמוד"
+        display-name: "<aqua>רענון"
+        type: minecraft:paper
+      your-orders:
+        slot: 6
+        lore:
+          - "<white>לחץ בכדי לראות את ההזמנות שלך"
+        display-name: "<aqua>ההזמנות שלך"
+        type: minecraft:chest
+      sort:
+        slot: 3
+        lore:
+          - ""
+          - "<white> • <most-money-per-item>"
+          - "<white> • <recently-listed>"
+          - "<white> • <most-delivered>"
+          - "<white> • <most-paid>"
+        display-name: "<aqua>מיון"
+        type: minecraft:hopper
+      back:
+        slot: 0
+        lore:
+          - "<white>לחץ בכדי לחזור לעמוד הקודם"
+        display-name: "<aqua>חזרה"
+        type: minecraft:arrow
+      next:
+        slot: 8
+        lore:
+          - "<white>לחץ בכדי לעבור לעמוד הבא"
+        display-name: "<aqua>הבא"
+        type: minecraft:arrow
+      search:
+        slot: 5
+        lore:
+          - "<white>לחץ בכדי לחפש"
+        display-name: "<aqua>חיפוש"
+        type: minecraft:oak_sign
+  your-orders:
+    title: "ההזמנות שלך"
+    order-lore:
+      - ""
+      - "<#786500>$<paid><gray>/<#017800>$<total> <gray>Paid"
+      - "<#786500><delivered><gray>/<#017800><amount> <gray>Delivered"
+      - "<green>$<money-per> <white>לכל פריט"
+      - ""
+      - "<order-status>"
+    buttons:
+      new-order:
+        lore:
+          - "<white>לחץ בכדי ליצור הזמנה חדשה"
+        display-name: "<aqua>הזמנה חדשה"
+        type: minecraft:map
+  choose-item:
+    title: "בחר את הפריט שלך"
+    sorts-order:
+      - "a-z"
+      - "z-a"
+    buttons:
+      back:
+        slot: 0
+        lore:
+          - "<white>לחץ בכדי לחזור לעמוד קודם"
+        display-name: "<aqua>חזרה"
+        type: minecraft:arrow
+      next:
+        slot: 8
+        lore:
+          - "<white>לחץ בכדי לעבור לעמוד הבא"
+        display-name: "<aqua>הבא"
+        type: minecraft:arrow
+      search:
+        slot: 5
+        lore:
+          - "<white>לחץ בכדי לחפש"
+        display-name: "<aqua>חיפוש"
+        type: minecraft:oak_sign
+      sort:
+        slot: 3
+        lore:
+          - ""
+          - "<white> • <a-z>"
+          - "<white> • <z-a>"
+        display-name: "<aqua>מיון"
+        type: minecraft:hopper
+  search-sign:
+    type: minecraft:oak_sign
+    search-line: 1
+    lines:
+      - ""
+      - "↑↑↑↑↑↑↑↑↑↑↑↑"
+      - "Search"
+      - ""
+  delivery:
+    title: "מספק..."
+    rows: 6
+  new-order:
+    title: "יצירת הזמנה חדשה"
+    item-description: "אתה יוצר הזמנה לפריט הזה"
+    amount-label: "כמות"
+    money-per-label: "כסף לכל פריט"
+    change-item-button: "שינוי פריט..."
+    change-item-tooltip: "לחץ בכדי לשנות פריט"
+    confirm-button: "<green>אישור"
+    confirm-tooltip: "לחץ בכדי לאשר הזמנה"
+    description-width: 210
+    input-width: 200
+    button-width: 150
+  confirm-delivery:
+    title: "אשר את המשלוח שלך"
+    body: "אתה עומד לבצע את המשלוח"
+    transaction-message: "אתה הולך להרוויח <green>$<money><white>"
+    confirm-button: "<green>אישור"
+    confirm-tooltip: "לחץ כדי לאשר את המשלוח"
+    cancel-button: "<red>ביטול"
+    cancel-tooltip: "לחץ כדי לבטל את המשלוח"
+  manage-order:
+    title: "ניהול הזמנה"
+    body: "אתה מנהל את ההזמנה הזאת"
+    collect-items-button: "אסוף פריטים"
+    collect-items-tooltip: "לחץ כדי לאסוף פריטים מהזמנה זו"
+    cancel-order-button: "ביטול הזמנה"
+    cancel-order-tooltip: "לחץ בכדי לבטל הזמנה"
+  collect-items:
+    title: "אסוף פריטים"
+    body: "אתה אוסף פריטים. ניתן לאסוף עד <aqua><in-storage>"
+    amount-label: "כמות"
+    cancel-button: "<red>ביטול"
+    cancel-tooltip: "לחץ בכדי לבטל"
+    confirm-button: "<green>אישור"
+    confirm-tooltip: "לחץ כדי לאשר"
+  cancel-order:
+    title: "ביטול הזמנה"
+    body: "ביטול ההזמנה יהפוך אותה לפגת תוקף"
+    cancel-button: "<red>חזור"
+    cancel-tooltip: "לחץ כדי לחזור ולא לבטל"
+    confirm-button: "<green>אשר ביטול"
+    confirm-tooltip: "לחץ בכדי לאשר את ביטול ההזמנה"
